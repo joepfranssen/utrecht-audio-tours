@@ -59,7 +59,7 @@ const facts = [
     <nav class="crumbs" aria-label="Breadcrumb"><a href={url('#compare')}>All tours</a> › {app} › {shortTitle}</nav>
     <div class="tour-layout">
       <article class="tour-main">
-        <h1 class="early" style="font-size:clamp(2rem,4vw,3rem)">{title}</h1>
+        <h1 class="early" style="font-size:clamp(2rem,4vw,3rem);line-height:1.08">{title}</h1>
         <p class="muted early" style="font-size:17px;margin-bottom:24px">Self-guided audio tour by {maker} · {app} app</p>
 
         <div class="take early">
@@ -97,7 +97,7 @@ const facts = [
     <section class="section" style="padding-top:56px" aria-labelledby="similar">
       <h2 id="similar">Similar tours</h2>
       <div class="grid">
-        {similar.map((t) => <Card href={`tours/${t.slug}/`} title={t.shortTitle} text={cardText(t)} />)}
+        {similar.map((t, i) => <Card href={`tours/${t.slug}/`} title={t.shortTitle} text={cardText(t)} tone={i % 2 ? 'lavender' : 'sky'} />)}
         <Card href="our-tour/" title="Historic City Centre & Hidden Gems" text="VoiceMap · ≈ 90 min · loop route" ours />
       </div>
     </section>

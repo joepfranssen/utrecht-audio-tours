@@ -6,13 +6,14 @@ interface Props {
   title: string;
   text: string;
   ours?: boolean;
+  tone?: 'sky' | 'peach' | 'mint' | 'lavender';
 }
 
-const { href, title, text, ours } = Astro.props;
+const { href, title, text, ours, tone } = Astro.props;
 ---
 
-<a class:list={['card', { ours }]} href={href === '#' ? href : url(href)}>
-  {ours && <div class="tag">MADE BY US</div>}
+<a class:list={['card', { ours }, tone && `tone-${tone}`]} href={href === '#' ? href : url(href)}>
+  {ours && <span class="badge-ours">Made by us</span>}
   <div class="t1">{title}</div>
   <div class="muted">{text}</div>
 </a>
