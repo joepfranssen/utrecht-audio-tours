@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/url';
+---
+
+<BaseLayout title="Free audio tours in Utrecht (2026) – Utrecht Audio Tours"
+  description="Free self-guided audio tours in Utrecht, and how they compare with paid tours. Download, walk and listen at your own pace."
+  current="free">
+<div class="wrap"><article class="prose">
+<p class="eyebrow">Free options</p>
+<h1>Free audio tours in Utrecht</h1>
+<p>Want to try an audio tour without paying? These free tours run in the free izi.travel app. They are written by local creators and are a good, light introduction to the city.</p>
+<div style="display:flex;flex-direction:column;gap:16px;margin:32px 0">
+
+<a class="card" href={url('tours/izi-discover-utrecht/')}><div class="t1">Discover Utrecht (free)</div><div class="muted">A free introduction with short stories about the dom, the markets and the main museums.</div><div class="small muted" style="margin-top:8px">izi.travel · English, German · 12 stops</div></a>
+
+<a class="card" href={url('tours/izi-unique-utrecht/')}><div class="t1">Unique Utrecht! (free)</div><div class="muted">A free walk from the station past the dom, the canals and the museums.</div><div class="small muted" style="margin-top:8px">izi.travel · English</div></a>
+
+</div>
+<h2>Free or paid: what is the difference?</h2>
+<p>Free tours are usually shorter, with text and short audio clips per stop. Paid tours on apps such as VoiceMap are mostly fully narrated, play by themselves through GPS and guide you from stop to stop. For a first taste, free is fine. For a real walk with stories, a paid tour of €6–13 is usually worth it.</p>
+<p><a class="btn btn-primary" href={url('#compare')} style="margin-top:8px">Compare all tours</a></p>
+</article></div>
+</BaseLayout>

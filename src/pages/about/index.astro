@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/url';
+---
+
+<BaseLayout title="About & how we make money – Utrecht Audio Tours"
+  description="Who is behind Utrecht Audio Tours, how we compare tours, and how we earn money through affiliate links and our own tour.">
+<div class="wrap"><article class="prose">
+<h1>About Utrecht Audio Tours</h1>
+<p>Utrecht Audio Tours helps visitors find the self-guided audio tour that suits them. Tours are sold on many different sites, often under different names, which makes them hard to compare. We bring them together in one list, each tour once, with the facts side by side.</p>
+<p>[A few lines about who you are, your link with Utrecht and why you started this site.]</p>
+<h2 id="disclosure">How we make money</h2>
+<p>We want to be open about this, because it matters for how you read our site.</p>
+<ul>
+<li><strong>Affiliate links.</strong> Some links to booking sites and tour apps are affiliate links. If you book through them, we may get a small commission. You pay the same price.</li>
+<li><strong>Our own tour.</strong> We made one audio tour ourselves: <a href={url('our-tour/')}>Utrecht: Discover the Historic City Centre &amp; Hidden Gems</a>. We earn from every sale. That is why we always mark it "Made by us" and show it separately. It is never ranked in the comparison.</li>
+</ul>
+<p>Earning a commission does not change what we write. Our descriptions are our own, and every tour in the comparison is shown with the same facts in the same way.</p>
+<h2>Keeping the information right</h2>
+<p>We last checked all tours in December 2026. Prices and tours change. If something is out of date, please <a href={url('contact/')}>let us know</a>.</p>
+</article></div>
+</BaseLayout>

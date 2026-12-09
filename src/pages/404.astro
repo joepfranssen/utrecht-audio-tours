@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+---
+
+<BaseLayout title="Page not found – Utrecht Audio Tours"
+  description="This page does not exist."
+  noindex
+  path="404.html">
+<div class="wrap"><article class="prose">
+<h1>Page not found</h1>
+<p>This page does not exist (anymore). Try the <a href={url('#compare')}>tour comparison</a> or the <a href={url('guides/')}>guides</a>.</p>
+</article></div>
+</BaseLayout>

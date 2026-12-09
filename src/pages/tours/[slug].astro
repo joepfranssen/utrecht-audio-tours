@@ -1,0 +1,105 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Card from '../../components/Card.astro';
+import { url } from '../../lib/url';
+import { tours, type Tour } from '../../data/tours';
+
+export const getStaticPaths = (() => tours.map((tour) => ({ params: { slug: tour.slug }, props: { tour } }))) satisfies GetStaticPaths;
+
+const { tour } = Astro.props;
+const { slug, title, shortTitle, maker, app, description, take, price, sellers } = tour;
+const pageUrl = `https://utrechtaudiotours.com/tours/${slug}/`;
+const notStated = (value: string | null) => value ?? 'Not stated';
+const similar = tour.similar.map((s) => tours.find((t) => t.slug === s) as Tour);
+const cardText = (t: Tour) => [t.app, t.duration ?? 'duration not stated', t.price.label].join(' · ');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TouristTrip',
+    name: title,
+    description,
+    url: pageUrl,
+    inLanguage: tour.languages,
+    touristType: 'Self-guided walking tour',
+    provider: { '@type': 'Organization', name: maker },
+    ...(price.amount === '0' && { isAccessibleForFree: true }),
+    ...(price.amount && {
+      offers: { '@type': 'Offer', price: price.amount, priceCurrency: price.currency, url: sellers[0].url },
+    }),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'All tours', item: 'https://utrechtaudiotours.com/' },
+      { '@type': 'ListItem', position: 2, name: shortTitle, item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: tour.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
+
+const facts = [
+  ['Price', price.label],
+  ['Duration', notStated(tour.duration)],
+  ['Distance', notStated(tour.distance)],
+  ['Stops', notStated(tour.stops)],
+  ['Languages', tour.languagesLabel ?? tour.languages.join(', ')],
+  ['Works offline', tour.offline ? 'Yes' : 'Not stated'],
+];
+---
+
+<BaseLayout title={`${shortTitle} – Utrecht audio tour`} description={description} current="compare" ogType="article" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={url('#compare')}>All tours</a> › {app} › {shortTitle}</nav>
+    <div class="tour-layout">
+      <article class="tour-main">
+        <h1 class="early" style="font-size:clamp(2rem,4vw,3rem)">{title}</h1>
+        <p class="muted early" style="font-size:17px;margin-bottom:24px">Self-guided audio tour by {maker} · {app} app</p>
+
+        <div class="take early">
+          <p class="eyebrow">Our take</p>
+          <p><strong>Good if you want</strong> {take.good} <strong>Less good if</strong> {take.less}</p>
+        </div>
+
+        <h2>Practical</h2>
+        <ul class="clean">
+          {tour.practical.map((item) => <li>{item}</li>)}
+          <li>Download the {app} app and the tour before you go, and bring headphones and a charged phone.</li>
+        </ul>
+
+        <h2 style="margin-top:32px">Questions</h2>
+        {tour.faq.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </article>
+
+      <aside class="tour-side card" aria-label="Tour facts">
+        <table class="facts">
+          <caption class="skip">Tour facts</caption>
+          <tbody>
+            {facts.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
+          </tbody>
+        </table>
+        <p class="tiny muted" style="margin:20px 0 4px;text-transform:uppercase;letter-spacing:.06em;font-weight:600">Where to buy</p>
+        <div class="sellers">
+          {sellers.map((seller, i) => (
+            <a class:list={['seller', { main: i === 0 }]} href={seller.url} rel="sponsored nofollow noopener" target="_blank"><span>{seller.name}</span><span>{seller.label}</span></a>
+          ))}
+        </div>
+        <p class="tiny muted" style="margin:14px 0 0">Links may be affiliate links: we may earn a small commission, at no extra cost to you. Checked December 2026.</p>
+      </aside>
+    </div>
+
+    <section class="section" style="padding-top:56px" aria-labelledby="similar">
+      <h2 id="similar">Similar tours</h2>
+      <div class="grid">
+        {similar.map((t) => <Card href={`tours/${t.slug}/`} title={t.shortTitle} text={cardText(t)} />)}
+        <Card href="our-tour/" title="Historic City Centre & Hidden Gems" text="VoiceMap · ≈ 90 min · loop route" ours />
+      </div>
+    </section>
+  </div>
+</BaseLayout>
