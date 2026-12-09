@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/url';
+---
+
+<BaseLayout title="Guides for visiting Utrecht – Utrecht Audio Tours"
+  description="Practical guides for first-time visitors to Utrecht: how audio tours work, free tours, one-day plans and day trips."
+  current="guides">
+<div class="wrap"><article class="prose" style="max-width:1000px">
+<h1>Guides for your visit to Utrecht</h1>
+<p>Practical help for planning your day in Utrecht, written for first-time visitors.</p>
+<div class="grid" style="margin-top:32px">
+
+<a class="card" href={url('guides/how-audio-tours-work/')}><div class="t1">How audio tours work</div><div class="muted">Apps, offline use, GPS and headphones.</div></a>
+
+
+<a class="card" href={url('free-audio-tours/')}><div class="t1">Free audio tours</div><div class="muted">What you get without paying, and what you miss.</div></a>
+
+
+<div class="card" style="opacity:.75"><div class="t1" style="font-weight:600;font-size:18px;margin-bottom:8px">Utrecht in one day</div><div class="muted">A walk, the Dom Tower and a canal boat, in one easy plan.</div><div class="tiny muted" style="margin-top:10px">Coming soon</div></div>
+
+<div class="card" style="opacity:.75"><div class="t1" style="font-weight:600;font-size:18px;margin-bottom:8px">Day trip from Amsterdam</div><div class="muted">Trains, timing and what to see first.</div><div class="tiny muted" style="margin-top:10px">Coming soon</div></div>
+
+</div>
+</article></div>
+</BaseLayout>

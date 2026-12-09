@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/url';
+---
+
+<BaseLayout title="Contact & submit a tour – Utrecht Audio Tours"
+  description="Questions, corrections or a Utrecht audio tour of your own to add? Contact Utrecht Audio Tours or submit your tour."
+  current="contact">
+<div class="wrap contact">
+<div class="intro">
+<h1>Get in touch</h1>
+<p style="font-size:18px;color:#3D4D49;margin-bottom:32px">A question about a tour, a mistake in our list, or a tour of your own that belongs here? Let us know.</p>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="card"><h3 style="font-size:17px;font-family:inherit">Made an audio tour of Utrecht?</h3><p class="muted" style="margin:0">Submit it and we'll check the details, walk it if we can, and add it to the comparison.</p></div>
+<div class="card"><h3 style="font-size:17px;font-family:inherit">Spotted outdated info?</h3><p class="muted" style="margin:0">Prices and tours change. Tell us and we'll update the page.</p></div>
+<div class="card"><h3 style="font-size:17px;font-family:inherit">Email</h3><p class="muted" style="margin:0">[hello@utrechtaudiotours.com]</p></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="tabs" role="tablist" aria-label="Contact options">
+<button type="button" role="tab" id="tab-message" aria-controls="panel-message" aria-selected="true">Send a message</button>
+<button type="button" role="tab" id="tab-submit" aria-controls="panel-submit" aria-selected="false" tabindex="-1">Submit a tour</button>
+</div>
+
+<div id="panel-message" role="tabpanel" aria-labelledby="tab-message">
+<form class="f" action="https://formspree.io/f/[FORM_ID]" method="POST" data-ajax>
+<input type="hidden" name="_subject" value="New message via UtrechtAudioTours.com">
+<input type="hidden" name="form" value="message">
+<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="row">
+<div><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
+<div><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+</div>
+<div><label for="c-topic">Topic</label><select id="c-topic" name="topic"><option>Question about a tour</option><option>Report outdated info</option><option>Partnership</option><option>Something else</option></select></div>
+<div><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
+<p class="tiny muted" style="margin:0">We only use your details to reply. See our <a href={url('privacy/')}>privacy policy</a>.</p>
+<div class="cluster"><button class="btn btn-primary" type="submit">Send message</button><span data-status role="status" class="small"></span></div>
+</form>
+</div>
+
+<div id="panel-submit" role="tabpanel" aria-labelledby="tab-submit" hidden>
+<form class="f" action="https://formspree.io/f/[FORM_ID]" method="POST" data-ajax>
+<input type="hidden" name="_subject" value="New tour submitted via UtrechtAudioTours.com">
+<input type="hidden" name="form" value="tour-submission">
+<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="note">Listing is free. We review every tour in our own words, and the same rules apply to every tour on the site.</div>
+<div><label for="s-title">Tour name</label><input id="s-title" name="tour_name" type="text" required></div>
+<div class="row">
+<div><label for="s-name">Your name</label><input id="s-name" name="name" type="text" autocomplete="name" required></div>
+<div><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" required></div>
+</div>
+<div class="row">
+<div><label for="s-app">App or platform</label><select id="s-app" name="app"><option>VoiceMap</option><option>izi.travel</option><option>SmartGuide</option><option>GPSmyCity</option><option>Own app</option><option>Other</option></select></div>
+<div><label for="s-link">Link to the tour</label><input id="s-link" name="link" type="url" placeholder="https://" required></div>
+</div>
+<div class="row">
+<div><label for="s-dur">Duration</label><input id="s-dur" name="duration" type="text" placeholder="e.g. 90 min"></div>
+<div><label for="s-dist">Distance</label><input id="s-dist" name="distance" type="text" placeholder="e.g. 2.5 km"></div>
+<div><label for="s-price">Price</label><input id="s-price" name="price" type="text" placeholder="e.g. €9.99 or free"></div>
+</div>
+<div class="row">
+<div><label for="s-start">Start point</label><input id="s-start" name="start" type="text"></div>
+<div><label for="s-lang">Languages</label><input id="s-lang" name="languages" type="text" placeholder="e.g. English, German"></div>
+</div>
+<div><label for="s-desc">Short description</label><textarea id="s-desc" name="description" placeholder="What makes your tour worth walking?"></textarea></div>
+<div class="check"><input id="s-own" name="is_maker" type="checkbox" value="yes" required><label for="s-own">I made this tour or I'm allowed to submit it on the maker's behalf.</label></div>
+<div class="cluster"><button class="btn btn-primary" type="submit">Submit tour</button><span data-status role="status" class="small"></span></div>
+</form>
+</div>
+</div>
+</div>
+</BaseLayout>

@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import { url } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Nav item to mark as the current page */
+  current?: 'compare' | 'free' | 'guides' | 'our-tour' | 'contact';
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: object[];
+  /** Canonical path; defaults to the current page */
+  path?: string;
+  claudeSearch?: string;
+}
+
+const { title, description, current, ogType = 'website', noindex, jsonLd = [], claudeSearch } = Astro.props;
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.props.path ?? Astro.url.pathname.slice(basePath.length + 1);
+const canonical = new URL(path, Astro.site).href;
+
+const nav = [
+  { id: 'compare', href: '#compare', label: 'Compare tours' },
+  { id: 'free', href: 'free-audio-tours/', label: 'Free tours' },
+  { id: 'guides', href: 'guides/', label: 'Guides' },
+  { id: 'our-tour', href: 'our-tour/', label: 'Our tour' },
+  { id: 'contact', href: 'contact/', label: 'Contact' },
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {claudeSearch && <meta name="claude:search" content={claudeSearch} />}
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Utrecht Audio Tours" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#14211E" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600;700&display=swap" />
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    <script src={url('app.js')} defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href={url()} aria-label="Utrecht Audio Tours, home">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0F6B5F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>
+          Utrecht Audio Tours</a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((item) => (
+            <a href={url(item.href)} aria-current={current === item.id ? 'page' : undefined}>
+              {item.id === 'our-tour' && <span class="dot" aria-hidden="true"></span>}{item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><strong style="color:#14211E">How we make money.</strong> Some links are affiliate links: if you book through them, we may get a small commission at no extra cost to you. We also sell one tour of our own, which is always marked "Made by us". <a href={url('about/#disclosure')}>Read more</a>.</p>
+        <nav aria-label="Footer">
+          <a href={url('about/')}>About</a><a href={url('contact/')}>Contact</a><a href={url('about/#disclosure')}>Disclosure</a><a href={url('privacy/')}>Privacy</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+---
+import { url } from '../lib/url';
+
+interface Props {
+  href: string;
+  title: string;
+  text: string;
+  ours?: boolean;
+}
+
+const { href, title, text, ours } = Astro.props;
+---
+
+<a class:list={['card', { ours }]} href={href === '#' ? href : url(href)}>
+  {ours && <div class="tag">MADE BY US</div>}
+  <div class="t1">{title}</div>
+  <div class="muted">{text}</div>
+</a>

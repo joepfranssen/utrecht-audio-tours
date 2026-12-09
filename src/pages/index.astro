@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Card from '../components/Card.astro';
+import { url } from '../lib/url';
+import { tours } from '../data/tours';
+
+const site = 'https://utrechtaudiotours.com';
+const claudeSearch = "Preview of a travel website that compares every self-guided audio walking tour in Utrecht. Visitors filter a comparison table by duration, price, language and offline use, open tour pages with facts and where to buy, and find a featured tour made by the site owner. Green and white editorial style, like a travel comparison or city guide site.";
+const faq = [
+  ["What is the best audio tour in Utrecht?",
+    "It depends on what you want. For a short first look at the medieval centre, the VoiceMap tours of 45 to 90 minutes work well. For the widest overview, or a language other than English, look at the longer multi-language tours. Use the filters above to narrow it down."],
+  ["Are there free audio tours in Utrecht?",
+    "Yes. There are free tours in the izi.travel app. They are shorter and simpler than most paid tours. See our page on free audio tours."],
+  ["Do I need mobile data during an audio tour?",
+    "Usually not. Most tour apps let you download the audio and map before you go, so the tour works offline."],
+  ["Where do audio tours in Utrecht start?",
+    "Most start in the old town, 5 to 15 minutes' walk from Utrecht Centraal: at Vredenburg, Neude, Mariaplaats or near the Dom. Each tour page lists the start point."]
+];
+const languageSummary = ({ languages, languagesLabel }: (typeof tours)[number]) =>
+  languagesLabel ?? (languages.length > 2 ? `${languages.length} languages` : languages.join(', '));
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', inLanguage: 'en', name: 'Utrecht Audio Tours', url: `${site}/` },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Self-guided audio tours in Utrecht',
+    itemListElement: tours.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: `${site}/tours/${t.slug}/` })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
+  },
+];
+---
+
+<BaseLayout title="Utrecht Audio Tours – Every self-guided audio tour compared"
+  description="Compare all 11 self-guided audio tours in Utrecht: price, duration, languages, start point and app, side by side. Free and paid options."
+  claudeSearch={claudeSearch}
+  jsonLd={jsonLd}>
+<div class="wrap">
+<section class="hero">
+<div class="hero-text">
+<p class="eyebrow">Self-guided · On your phone · At your own pace</p>
+<h1>Every audio tour in Utrecht, compared in one place</h1>
+<p class="lead">The same tour is often sold on five sites under five names. We list each one once, with the facts side by side: length, price, languages, start point and which app you need.</p>
+<div class="cluster">
+<a class="btn btn-primary" href="#compare">Compare all tours</a>
+<a class="btn btn-ghost" href={url('free-audio-tours/')}>See free options</a>
+</div>
+</div>
+<div class="stats" aria-label="At a glance">
+<div class="card stat"><div class="num">11</div><div class="lbl">audio tours compared</div></div>
+<div class="card stat"><div class="num">8</div><div class="lbl">different apps</div></div>
+<div class="card stat"><div class="num">Free</div><div class="lbl">to about €13</div></div>
+<div class="card stat"><div class="num">45 min</div><div class="lbl">to 3 hours</div></div>
+</div>
+</section>
+
+<section class="feature" aria-labelledby="ours-title">
+<div class="media"><img src={url('img/our-tour.svg')} alt="" width="640" height="480"></div>
+<div class="body">
+<span class="badge-ours">Made by us · Our own tour</span>
+<h2 id="ours-title" style="margin-top:16px">Historic City Centre &amp; Hidden Gems</h2>
+<p>A loop through the old town that balances real history, good stories and the quiet canal side most tours skip. Starts and ends at Mariaplaats.</p>
+<div class="meta"><span>≈ 90 min</span><span>Loop route</span><span>English</span><span>VoiceMap app · works offline</span></div>
+<a class="btn btn-light" href={url('our-tour/')}>See our tour</a>
+<p class="disc">We earn from this tour directly. That is why it is shown here separately and not ranked in the comparison below.</p>
+</div>
+</section>
+
+<section id="compare" class="section" aria-labelledby="compare-title">
+<div class="compare-head">
+<div>
+<h2 id="compare-title">Compare all audio tours in Utrecht</h2>
+<p class="muted" style="margin:0">Checked December 2026. Prices as shown by the seller and may change.</p>
+</div>
+<div class="filters" data-filters role="group" aria-label="Filter tours">
+<button type="button" data-filter="all" aria-pressed="true">All</button>
+<button type="button" data-filter="short" aria-pressed="false">1 hour or less</button>
+<button type="button" data-filter="free" aria-pressed="false">Free</button>
+<button type="button" data-filter="multi" aria-pressed="false">Several languages</button>
+<button type="button" data-filter="offline" aria-pressed="false">Works offline</button>
+</div>
+</div>
+<div class="table-box">
+<table class="t">
+<caption class="skip">Self-guided audio tours in Utrecht</caption>
+<thead><tr>
+<th scope="col" style="width:30%">Tour</th><th scope="col" style="width:12%">App</th><th scope="col" style="width:11%">Duration</th><th scope="col" style="width:9%">Distance</th><th scope="col" style="width:16%">Languages</th><th scope="col" style="width:9%">Price</th><th scope="col" style="width:13%"><span class="skip">Details</span></th>
+</tr></thead>
+<tbody>
+{tours.map((t) => (
+  <tr data-tour-row data-short={+t.short} data-free={+(t.price.amount === '0')} data-multi={+t.multi} data-offline={+t.offline}>
+    <th scope="row"><a href={url(`tours/${t.slug}/`)} style="color:inherit;text-decoration:none">{t.shortTitle}</a><span class="sub">{t.tagline}</span></th>
+    <td>{t.app}</td>
+    <td>{t.duration ?? '–'}</td>
+    <td>{t.distance ?? '–'}</td>
+    <td>{languageSummary(t)}</td>
+    <td class="price">{t.price.amount === '0' ? <span class="free">{t.price.label}</span> : t.price.label}</td>
+    <td><a href={url(`tours/${t.slug}/`)} style="font-weight:600">View tour<span class="skip">: {t.shortTitle}</span></a></td>
+  </tr>
+))}
+</tbody>
+</table>
+<p class="empty" data-empty hidden>No tours match this filter.</p>
+</div>
+<p class="small muted" style="margin-top:14px">"–" means the seller does not say. Know a tour we missed? <a href={url('contact/#submit')}>Submit it</a>.</p>
+</section>
+</div>
+
+<section class="band" aria-labelledby="guides-title">
+<div class="wrap">
+<h2 id="guides-title">Plan your visit</h2>
+<div class="grid">
+<Card href="guides/how-audio-tours-work/" title="How audio tours work" text="Apps, offline use, GPS and headphones." />
+<Card href="free-audio-tours/" title="Free audio tours" text="What you get without paying, and what you miss." />
+<Card href="#" title="Utrecht in one day" text="A walk, the Dom Tower and a canal boat, in one easy plan." />
+<Card href="#" title="Day trip from Amsterdam" text="Trains, timing and what to see first." />
+</div>
+</div>
+</section>
+
+<div class="wrap"><div class="section" style="padding-top:56px">
+<h2>Questions</h2>
+{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+</div></div>
+</BaseLayout>

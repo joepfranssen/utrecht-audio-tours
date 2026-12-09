@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/url';
+const route = [
+  'Mariaplaats',
+  'Dom Tower',
+  'Pandhof',
+  'Paushuize',
+  'Nieuwegracht',
+  'Agnietenstraat',
+  'Twijnstraat',
+  'Ledig Erf',
+  'Seven Alleys (Zeven Steegjes)',
+  'Oudegracht',
+  'Zwaansteeg',
+  'Back at Mariaplaats',
+];
+const description =
+  'Utrecht: Discover the Historic City Centre & Hidden Gems: a 90 min self-guided audio walk from Mariaplaats past the Dom, Pandhof, Nieuwegracht and the…';
+const title = 'Utrecht: Discover the Historic City Centre & Hidden Gems';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TouristTrip',
+    name: title,
+    description,
+    url: 'https://utrechtaudiotours.com/our-tour/',
+    inLanguage: ['English'],
+    touristType: 'Self-guided walking tour',
+    provider: { '@type': 'Organization', name: 'Utrecht Audio Tours' },
+    itinerary: {
+      '@type': 'ItemList',
+      itemListElement: route.map((name, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'TouristAttraction', name } })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://utrechtaudiotours.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Our tour', item: 'https://utrechtaudiotours.com/our-tour/' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Historic City Centre & Hidden Gems – Utrecht audio tour"
+  description={description}
+  current="our-tour"
+  jsonLd={jsonLd}>
+<section class="ours-hero">
+<div class="wrap">
+<div class="text">
+<span class="badge-ours">Made by us</span>
+<h1 style="margin-top:18px">{title}</h1>
+<p class="lead">A loop through the old town that balances real history, good stories and the quiet canal side most tours skip.</p>
+<div class="cluster" style="margin:8px 0 28px">
+<span class="pill">≈ 90 min</span><span class="pill">Loop: starts &amp; ends at Mariaplaats</span><span class="pill">English</span><span class="pill">Works offline</span>
+</div>
+<div class="cluster">
+<a class="btn btn-ours" href="#" rel="noopener">Get the tour on VoiceMap · [PRICE]</a>
+</div>
+</div>
+<div class="media"><img src={url('img/our-tour.svg')} alt="" width="480" height="600"></div>
+</div>
+</section>
+
+<div class="wrap" style="padding-top:56px">
+<section class="grid" style="margin-bottom:64px" aria-label="Why this tour">
+<div class="card"><h3>Hidden gems, not just highlights</h3><p class="muted" style="margin:0">Nieuwegracht, Agnietenstraat, Ledig Erf and the Seven Alleys: the calm side of the old town.</p></div>
+<div class="card"><h3>Back where you started</h3><p class="muted" style="margin:0">A loop from Mariaplaats, about 10 minutes' walk from Utrecht Centraal. No planning your way back.</p></div>
+<div class="card"><h3>Facts and stories</h3><p class="muted" style="margin:0">Solid history, told through people and stories, so it sticks.</p></div>
+</section>
+
+<section class="split" style="margin-bottom:64px" aria-labelledby="route-title">
+<div>
+<h2 id="route-title">The route</h2>
+<ol class="route">
+{route.map((stop) => <li>{stop}</li>)}
+</ol>
+</div>
+<div class="map" style="aspect-ratio:auto;min-height:420px">[Route map]</div>
+</section>
+
+<section style="margin-bottom:64px" aria-labelledby="how-title">
+<h2 id="how-title">How it works</h2>
+<div class="grid">
+<div class="step"><h3>1. Buy the tour</h3><p class="muted">Get it on VoiceMap, in the app or on the website.</p></div>
+<div class="step"><h3>2. Download before you go</h3><p class="muted">Audio and map are saved on your phone. No data needed.</p></div>
+<div class="step"><h3>3. Walk and listen</h3><p class="muted">Start at Mariaplaats. Stories play by GPS as you walk.</p></div>
+</div>
+</section>
+
+<section class="card maker" style="padding:32px;margin-bottom:72px" aria-labelledby="maker-title">
+<div class="avatar" aria-hidden="true"></div>
+<div style="flex:1 1 420px;min-width:0">
+<h2 id="maker-title" style="font-size:26px">Made by [YOUR NAME]</h2>
+<p class="muted">[A few lines about you and why you made this tour.]</p>
+<p class="tiny muted" style="margin:0">This is our own tour: we earn from each sale. See all other tours on the <a href={url('#compare')}>comparison page</a>.</p>
+</div>
+</section>
+</div>
+</BaseLayout>
