@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DomTower from '../../components/DomTower.astro';
 import { url } from '../../lib/url';
 const route = [
   'Mariaplaats',
@@ -50,16 +51,18 @@ const jsonLd = [
   current="our-tour"
   jsonLd={jsonLd}>
 <section class="ours-hero">
+<DomTower class="tower-ours" />
 <div class="wrap">
 <div class="text">
 <span class="badge-ours">Made by us</span>
-<h1 style="margin-top:18px">{title}</h1>
-<p class="lead">A loop through the old town that balances real history, good stories and the quiet canal side most tours skip.</p>
-<div class="cluster" style="margin:8px 0 28px">
+<h1>{title}</h1>
+<p class="lead">A self-guided audio walk that balances real history, good stories and the city's most beautiful corners, including the quiet canal side most tours skip.</p>
+<div class="cluster" style="margin:24px 0 28px">
 <span class="pill">≈ 90 min</span><span class="pill">Loop: starts &amp; ends at Mariaplaats</span><span class="pill">English</span><span class="pill">Works offline</span>
 </div>
 <div class="cluster">
 <a class="btn btn-ours" href="#" rel="noopener">Get the tour on VoiceMap · [PRICE]</a>
+<span class="small" style="color:var(--dark-muted)">[DISCOUNT CODE FOR SITE VISITORS]</span>
 </div>
 </div>
 <div class="media"><img src={url('img/our-tour.svg')} alt="" width="480" height="600"></div>
@@ -67,10 +70,10 @@ const jsonLd = [
 </section>
 
 <div class="wrap" style="padding-top:56px">
-<section class="grid" style="margin-bottom:64px" aria-label="Why this tour">
-<div class="card"><h3>Hidden gems, not just highlights</h3><p class="muted" style="margin:0">Nieuwegracht, Agnietenstraat, Ledig Erf and the Seven Alleys: the calm side of the old town.</p></div>
-<div class="card"><h3>Back where you started</h3><p class="muted" style="margin:0">A loop from Mariaplaats, about 10 minutes' walk from Utrecht Centraal. No planning your way back.</p></div>
-<div class="card"><h3>Facts and stories</h3><p class="muted" style="margin:0">Solid history, told through people and stories, so it sticks.</p></div>
+<section class="grid why" style="margin-bottom:64px" aria-label="Why this tour">
+<div class="card tone-mint"><h3>Hidden gems, not just highlights</h3><p style="color:var(--soft)">Nieuwegracht, Agnietenstraat, Ledig Erf and the Seven Alleys: the calm side of the old town.</p></div>
+<div class="card tone-sky"><h3>Back where you started</h3><p class="muted">A loop from Mariaplaats, about 10 minutes' walk from Utrecht Centraal. No planning your way back.</p></div>
+<div class="card tone-peach"><h3>Facts and stories</h3><p class="muted">Solid history, told through people and stories, so it sticks.</p></div>
 </section>
 
 <section class="split" style="margin-bottom:64px" aria-labelledby="route-title">
@@ -86,7 +89,7 @@ const jsonLd = [
 <section style="margin-bottom:64px" aria-labelledby="how-title">
 <h2 id="how-title">How it works</h2>
 <div class="grid">
-<div class="step"><h3>1. Buy the tour</h3><p class="muted">Get it on VoiceMap, in the app or on the website.</p></div>
+<div class="step"><h3>1. Buy the tour</h3><p class="muted">Get it on VoiceMap, by app or website.</p></div>
 <div class="step"><h3>2. Download before you go</h3><p class="muted">Audio and map are saved on your phone. No data needed.</p></div>
 <div class="step"><h3>3. Walk and listen</h3><p class="muted">Start at Mariaplaats. Stories play by GPS as you walk.</p></div>
 </div>
